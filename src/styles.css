@@ -1,0 +1,127 @@
+/* ===== 基础 ===== */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: #f2f4f8;
+  color: #2b3648;
+}
+
+/* ===== 顶栏与布局 ===== */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff !important;
+  border-bottom: 1px solid #e8edf3;
+  padding-inline: 20px !important;
+  height: 52px !important;
+  line-height: 52px !important;
+}
+.app-brand { font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.app-brand-mark { width: 10px; height: 10px; border-radius: 3px; background: linear-gradient(135deg, #2f6bff, #0bb8c2); display: inline-block; }
+.app-brand-sub { font-size: 12px; color: #98a2b3; font-weight: 400; margin-left: 4px; }
+.app-header-right { display: flex; align-items: center; gap: 12px; }
+.app-persona-desc { font-size: 12px; color: #8a94a6; }
+.app-sider { border-right: 1px solid #e8edf3; }
+.app-content { min-width: 0; }
+
+.filter-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #fff;
+  padding: 8px 16px;
+  border-bottom: 1px solid #e8edf3;
+}
+
+.page { padding: 16px; max-width: 1640px; margin: 0 auto; }
+.page-title { font-size: 17px; font-weight: 600; margin: 4px 0 2px; }
+.page-desc { font-size: 12px; color: #8a94a6; margin-bottom: 14px; }
+
+/* ===== KPI 卡 ===== */
+.kpi-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+@media (max-width: 1280px) { .kpi-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.kpi-card { background: #fff; border: 1px solid #e8edf3; border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.kpi-card-clickable { cursor: pointer; transition: box-shadow 0.15s, transform 0.15s; }
+.kpi-card-clickable:hover { box-shadow: 0 4px 14px rgba(47, 107, 255, 0.12); transform: translateY(-1px); }
+.kpi-label { font-size: 12px; color: #6b7686; display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; }
+.kpi-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.kpi-value-row { display: flex; align-items: baseline; gap: 8px; margin: 6px 0 4px; flex-wrap: wrap; }
+.kpi-value { font-size: 24px; font-weight: 650; letter-spacing: -0.3px; font-variant-numeric: tabular-nums; }
+.kpi-delta { font-size: 12px; color: #8a94a6; }
+.kpi-delta-good { color: #22a06b; }
+.kpi-delta-bad { color: #e5484d; }
+.kpi-sub { font-size: 11px; color: #98a2b3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ===== 图表卡 ===== */
+.chart-grid { display: grid; gap: 12px; margin-bottom: 14px; }
+@media (max-width: 1100px) { .chart-grid { grid-template-columns: 1fr !important; } }
+.chart-card { background: #fff; border: 1px solid #e8edf3; border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.chart-card-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; gap: 8px; }
+.chart-card-title { font-size: 14px; font-weight: 600; }
+.chart-card-subtitle { font-size: 11.5px; color: #98a2b3; margin-top: 2px; }
+.chart-card-extra { flex: none; }
+.chart-drill-hint { font-size: 11px; color: #a3adc0; border-top: 1px dashed #edf0f5; padding-top: 6px; margin-top: 6px; }
+.chart-empty { display: flex; align-items: center; justify-content: center; color: #a3adc0; font-size: 13px; }
+
+/* ===== 小节标题 ===== */
+.section-title { display: flex; justify-content: space-between; align-items: center; margin: 18px 0 10px; }
+.section-title-text { font-size: 15px; font-weight: 600; }
+.section-title-desc { font-size: 12px; color: #8a94a6; margin-left: 10px; }
+
+/* ===== 表格 ===== */
+.clickable-row { cursor: pointer; }
+.rank-1 .ant-table-cell:first-child { font-weight: 600; }
+
+/* ===== 待办清单（个人工作台） ===== */
+.todo-card { background: #fff; border: 1px solid #e8edf3; border-radius: 8px; padding: 12px 14px; }
+.todo-item { display: flex; justify-content: space-between; align-items: center; padding: 7px 8px; border-radius: 6px; font-size: 13px; cursor: pointer; }
+.todo-item:hover { background: #f5f8ff; }
+.todo-item + .todo-item { margin-top: 2px; }
+.todo-item-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-right: 8px; }
+.todo-item-meta { font-size: 12px; color: #8a94a6; flex: none; }
+
+/* ===== 决策层深色大屏 ===== */
+.exec-root {
+  min-height: 100vh;
+  background: radial-gradient(1200px 600px at 20% -10%, #14224a 0%, #0b1220 55%) #0b1220;
+  color: #dbe4f1;
+  padding-bottom: 24px;
+}
+.exec-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 28px 10px;
+}
+.exec-title { font-size: 22px; font-weight: 700; letter-spacing: 2px; }
+.exec-title-sub { font-size: 12px; color: #7f92b3; letter-spacing: 0; margin-left: 12px; font-weight: 400; }
+.exec-header-right { display: flex; align-items: center; gap: 12px; font-size: 12px; color: #8ea0bd; }
+.exec-body { padding: 0 24px; max-width: 1880px; margin: 0 auto; }
+
+.exec-root .kpi-card { background: rgba(17, 27, 46, 0.85); border-color: #1e2b45; }
+.exec-root .kpi-label { color: #8ea0bd; }
+.exec-root .kpi-value { color: #eaf1fb; font-size: 26px; }
+.exec-root .kpi-sub { color: #66788f; }
+.exec-root .kpi-card-clickable:hover { box-shadow: 0 4px 18px rgba(77, 141, 255, 0.25); }
+
+.exec-root .chart-card { background: rgba(17, 27, 46, 0.85); border-color: #1e2b45; }
+.exec-root .chart-card-title { color: #dbe4f1; }
+.exec-root .chart-card-subtitle { color: #66788f; }
+.exec-root .chart-drill-hint { color: #5b6c85; border-top-color: #1c2740; }
+.exec-root .section-title-text { color: #c8d5e8; }
+.exec-root .section-title-desc { color: #66788f; }
+
+/* ===== 需求 360 时间线 ===== */
+.stage-timeline { display: flex; gap: 0; overflow-x: auto; padding: 8px 0 4px; }
+.stage-node { flex: 1; min-width: 96px; text-align: center; position: relative; }
+.stage-node::before { content: ""; position: absolute; top: 9px; left: -50%; width: 100%; height: 2px; background: #e3e8ef; z-index: 0; }
+.stage-node:first-child::before { display: none; }
+.stage-dot { width: 18px; height: 18px; border-radius: 50%; margin: 0 auto 6px; position: relative; z-index: 1; border: 3px solid #e3e8ef; background: #fff; }
+.stage-node.done .stage-dot { border-color: #22a06b; background: #22a06b; }
+.stage-node.current .stage-dot { border-color: #2f6bff; background: #fff; }
+.stage-node.done::before { background: #22a06b; }
+.stage-name { font-size: 12px; font-weight: 600; }
+.stage-date { font-size: 11px; color: #8a94a6; margin-top: 2px; }
+.stage-dur { font-size: 11px; color: #6b7686; }
