@@ -128,6 +128,11 @@ export function backlogOf(data: MockData, f: MetricFilter): Requirement[] {
   return reqsOf(data, f).filter((r) => r.stage !== "已上线");
 }
 
+/** 时点积压：date 当日已提出且未上线（用于环比） */
+export function backlogAsOf(data: MockData, f: MetricFilter, date: string): number {
+  return reqsOf(data, f).filter((r) => r.submittedAt <= date && (!r.releasedAt || r.releasedAt > date)).length;
+}
+
 export function backlogBuckets(data: MockData, f: MetricFilter) {
   const rows = backlogOf(data, f);
   return AGE_BUCKETS.map((b) => ({

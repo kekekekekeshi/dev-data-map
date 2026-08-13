@@ -59,11 +59,16 @@ export function alertTrend(data: MockData, f: MetricFilter) {
 }
 
 /** 健康度矩阵：系统 × 周/月 平均分 */
-export function healthMatrix(data: MockData, f: MetricFilter, by: "week" | "month" = "month") {
+export function healthMatrix(data: MockData, f: MetricFilter, by: "week" | "month" = "month", systemIds?: string[]) {
   const rows = alertRowsOf(data, f);
   const bucketFn = by === "week" ? weekStartOf : monthOf;
   const buckets = [...new Set(rows.map((r) => bucketFn(r.date)))].sort();
-  const systems = data.systems.filter((s) => (!f.officeId || s.officeId === f.officeId) && (!f.systemId || s.systemId === f.systemId));
+  const systems = data.systems.filter(
+    (s) =>
+      (!f.officeId || s.officeId === f.officeId) &&
+      (!f.systemId || s.systemId === f.systemId) &&
+      (!systemIds || systemIds.includes(s.systemId)),
+  );
   const agg = new Map<string, { sum: number; cnt: number }>();
   for (const r of rows) {
     const key = `${r.systemId}|${bucketFn(r.date)}`;
